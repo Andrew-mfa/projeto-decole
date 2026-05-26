@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -15,7 +14,8 @@ import {
   Users,
 } from "lucide-react";
 
-const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL || "#";
+const KIWIFY_URL = process.env.NEXT_PUBLIC_KIWIFY_CHECKOUT_URL || "#";
+const CAKTO_URL = process.env.NEXT_PUBLIC_CAKTO_CHECKOUT_URL || "#";
 
 const included = [
   "Cardápio de 21 dias pela nutricionista",
@@ -28,25 +28,15 @@ const included = [
   "Garantia total de 7 dias ou dinheiro de volta",
 ];
 
-export default function PagamentoPage() {
-  // Pré-carrega o link de checkout para agilizar o redirect
-  useEffect(() => {
-    if (CHECKOUT_URL && CHECKOUT_URL !== "#") {
-      const link = document.createElement("link");
-      link.rel = "preconnect";
-      link.href = new URL(CHECKOUT_URL).origin;
-      document.head.appendChild(link);
-    }
-  }, []);
-
-  function handleCheckout() {
-    if (CHECKOUT_URL === "#" || !CHECKOUT_URL.startsWith("http")) {
-      alert("Link de pagamento ainda não configurado. Adicione NEXT_PUBLIC_CHECKOUT_URL no .env.local");
-      return;
-    }
-    window.location.href = CHECKOUT_URL;
+function redirect(url: string, label: string) {
+  if (url === "#" || !url.startsWith("http")) {
+    alert(`Link ${label} ainda não configurado.`);
+    return;
   }
+  window.location.href = url;
+}
 
+export default function PagamentoPage() {
   return (
     <div className="min-h-screen bg-gradient-hero">
       {/* Header */}
@@ -151,15 +141,30 @@ export default function PagamentoPage() {
                 <p className="text-sm text-brand-700 font-semibold">Pagamento único · sem mensalidade</p>
               </div>
 
-              {/* CTA button */}
-              <button
-                onClick={handleCheckout}
-                className="btn-primary w-full justify-center text-base py-4 mb-4"
-              >
-                <Lock className="w-4 h-4" />
-                Quero Decolar Agora
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {/* CTA buttons */}
+              <p className="text-center text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+                Escolha onde pagar
+              </p>
+
+              <div className="flex flex-col gap-3 mb-4">
+                <button
+                  onClick={() => redirect(KIWIFY_URL, "Kiwify")}
+                  className="btn-primary w-full justify-center text-base py-4"
+                >
+                  <Lock className="w-4 h-4" />
+                  Pagar via Kiwify
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={() => redirect(CAKTO_URL, "Cakto")}
+                  className="btn-secondary w-full justify-center text-base py-4"
+                >
+                  <Lock className="w-4 h-4" />
+                  Pagar via Cakto
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
 
               <p className="text-center text-xs text-gray-400 mb-6">
                 Você será redirecionado para o checkout seguro
