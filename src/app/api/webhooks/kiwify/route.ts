@@ -4,16 +4,16 @@ import { Resend } from "resend";
 
 export async function POST(req: NextRequest) {
   try {
-    // Verify secret token sent by Kiwify
-    const token = req.nextUrl.searchParams.get("token");
+    const body = await req.json();
+
+    // Kiwify sends the token inside the request body as webhook_token
+    const token: string = body.webhook_token ?? req.nextUrl.searchParams.get("token") ?? "";
     if (
       process.env.KIWIFY_WEBHOOK_SECRET &&
       token !== process.env.KIWIFY_WEBHOOK_SECRET
     ) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-
-    const body = await req.json();
 
     // Kiwify payload: { order_status, customer: { name, email }, order_id }
     const orderStatus: string = body.order_status ?? "";
