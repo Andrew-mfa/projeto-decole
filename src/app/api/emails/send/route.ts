@@ -9,11 +9,15 @@ import {
   weeklyProgressEmail,
 } from "@/lib/emails/templates";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.RESEND_FROM_EMAIL || "noreply@projetodecole.com.br";
 const TEAM_EMAIL = "equipe@projetodecole.com.br";
 
 export async function POST(req: NextRequest) {
+  if (!process.env.RESEND_API_KEY) {
+    return NextResponse.json({ error: "Email service not configured" }, { status: 503 });
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   try {
     const body = await req.json();
     const { type, to, data } = body;
