@@ -102,8 +102,8 @@ export default function LoginPage() {
               <h1 className="font-display text-3xl font-bold text-gray-900 mb-2">Entrar na plataforma</h1>
               <p className="text-gray-500">
                 Não tem conta?{" "}
-                <Link href="/cadastro" className="text-brand-600 font-semibold hover:text-brand-700 transition-colors">
-                  Cadastre-se grátis
+                <Link href="/pagamento" className="text-brand-600 font-semibold hover:text-brand-700 transition-colors">
+                  Adquira seu acesso
                 </Link>
               </p>
             </div>
