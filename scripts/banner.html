@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800;900&display=swap');
+
+  body {
+    width: 300px;
+    height: 250px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #F5F0E4;
+  }
+
+  .banner {
+    width: 300px;
+    height: 250px;
+    position: relative;
+    background: linear-gradient(145deg, #FDFAF3 0%, #F5F0E4 60%, #EDE8D0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px 14px;
+    border: 2px solid rgba(45,74,56,0.15);
+  }
+
+  /* top accent bar */
+  .accent-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2D4A38, #3a8c64);
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2D4A38;
+    background: rgba(45,74,56,0.1);
+    border: 1px solid rgba(45,74,56,0.2);
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+
+  .logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a2e22;
+    margin-bottom: 2px;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    background: linear-gradient(135deg, #2D4A38, #3a8c64);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 10.5px;
+    color: #4a6358;
+    text-align: center;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat {
+    background: white;
+    border: 1px solid rgba(45,74,56,0.12);
+    border-radius: 10px;
+    padding: 5px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #2D4A38;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 8px;
+    color: #7a9488;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .cta {
+    background: linear-gradient(135deg, #2D4A38, #3a8c64);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 9px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgba(45,74,56,0.35);
+  }
+
+  .guarantee {
+    margin-top: 8px;
+    font-size: 8.5px;
+    color: #7a9488;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .shield {
+    width: 10px;
+    height: 10px;
+    color: #2D4A38;
+  }
+
+  /* decorative dots */
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(45,74,56,0.06);
+  }
+  .dot-1 { width: 80px; height: 80px; top: -30px; right: -20px; }
+  .dot-2 { width: 50px; height: 50px; bottom: -15px; left: -15px; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="accent-bar"></div>
+  <div class="dot dot-1"></div>
+  <div class="dot dot-2"></div>
+
+  <div class="tag">Programa de 21 dias</div>
+
+  <div class="logo">Projeto <span>Decole</span></div>
+  <div class="subtitle">Orientação médica + nutricional<br>Sem restrições. Com resultado.</div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-value">+3.000</span>
+      <span class="stat-label">Transformados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">-5 kg</span>
+      <span class="stat-label">Perda média</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">4.9★</span>
+      <span class="stat-label">Avaliação</span>
+    </div>
+  </div>
+
+  <button class="cta">Quero Decolar por R$ 197</button>
+
+  <div class="guarantee">
+    <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    Garantia de 7 dias
+  </div>
+</div>
+</body>
+</html>
